@@ -1,0 +1,237 @@
+/* ===== Initialisation variable ===== */
+/* ===== Initialisation des couleurs ===== */
+
+:root  {
+    --couleur-principale: #121212;
+    --couleur-secondaire: #A970FF;
+    --couleur-secondaire-claire: #C4A7F5;
+    --couleur-texte: #F2EFF7;
+    --couleur-texte-secondaire: #C5C0CE;
+    --couleur-carte: #19171D;
+    --couleur-bordure: #39313F;
+}
+
+/* ===== Palette du mode clair ===== */
+
+body.mode-clair {
+    --couleur-principale: #F6F3FA;
+    --couleur-secondaire: #7546A8;
+    --couleur-secondaire-claire: #62358F;
+    --couleur-texte: #29232F;
+    --couleur-texte-secondaire: #625A6B;
+    --couleur-carte: #FFFFFF;
+    --couleur-bordure: #DED5E8;
+    background-image: url("../Media/fond-horizontal-blanc.png");
+}
+
+
+
+/* ===== Général ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    box-sizing: border-box;   /* le padding est compté dans les 100% de largeur (sinon ça dépasse) */
+    background-color: var(--couleur-carte);
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+body {
+    margin: 0;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-texte);
+    text-align: center;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+
+/* ===== En-tête ===== */
+
+/* logo a gauche, navigation a droite */
+.enTete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.logo {
+    color: var(--couleur-secondaire);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* les liens sont alignés les uns à côté des autres avec un espace entre eux */
+.navigation {
+    display: flex;
+    gap: 20px;
+}
+
+.navigation a {
+    color: var(--couleur-texte-secondaire);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.navigation a:hover {
+    color: var(--couleur-secondaire-claire);
+}
+
+
+/* ===== Contenu principal ===== */
+
+/* les sections sont l'une en dessous de l'autre, centrées, avec de l'espace entre elles */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px 110px;   /* 110px en bas : la place du footer qui reste collé en bas de l'écran */
+}
+
+/* la section des sons prend toute la largeur dispo mais ne dépasse pas 900px */
+/* les catégories sont l'une en dessous de l'autre avec de l'espace entre elles */
+.test {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* titre de la catégorie (Nature, Ville...) : aligné à gauche avec un trait en dessous */
+.categorie h2 {
+    margin: 0 0 15px;
+    padding-bottom: 8px;
+    text-align: left;
+    color: var(--couleur-secondaire);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+
+/* -- barre de son (exemple pris sur : https://codewebstack.com/custom-volume-slider-html-css-js/) -- */
+:root {
+    /* longueur de la barre de volume (150px avant, réduit pour que ça rentre dans les cartes) */
+    --width: 120px;
+}
+
+/* la grille : autant de cartes par ligne que possible (min 220px chacune), les autres passent à la ligne */
+.main-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* une carte = icone en haut, barre de volume au milieu, nom en bas */
+.box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 15px;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 15px;
+}
+
+/* le haut-parleur et la barre sont l'un à côté de l'autre */
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.box h3 {
+    margin: 0;
+}
+
+/* la barre de volume (avant c'était #volume, mais comme il y a maintenant plusieurs barres il faut une classe) */
+.volume {
+    height: 6px;
+    cursor: pointer;
+    appearance: none;
+    overflow: hidden;
+    width: var(--width);
+    border-radius: 10px;
+    /* transform: rotate(-90deg); */
+    transition: height .15s ease-in;
+    background: rgb(82, 82, 82);
+}
+.volume::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+    box-shadow: calc(var(--width) * -1) 0 0 var(--width) #fff;
+}
+
+.volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0;
+    height: 0;
+    border: none;
+    box-shadow: calc(var(--width) * -1) 0 0 var(--width) #fff;
+}
+.volume:hover {
+    height: 10px;
+}
+
+/* l'icone du son (oiseau, vent...) */
+.fa-solid {
+    color: var(--couleur-texte);
+    font-size: 2.5rem;
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0 !important;
+}
+
+/* le curseur "main" seulement sur le haut-parleur (avant ça touchait tous les svg de la page) */
+.field svg {
+    cursor: pointer;
+}
+
+.field path {
+    transition: .3s;
+    opacity: 1;
+}
+
+
+/* ===== Footer : volume général ===== */
+
+/* le footer reste collé en bas de l'écran même quand on scrolle (position: fixed) */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    box-sizing: border-box;   /* le padding est compté dans les 100% de largeur (sinon ça dépasse) */
+    background-color: var(--couleur-carte);
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+/* nom au dessus, haut-parleur + barre en dessous, le tout centré */
+.volumeGlobal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.volumeGlobal h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-secondaire);
+}
