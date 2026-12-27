@@ -185,26 +185,26 @@ const sounds = [
     {
         name: "My Confession",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/My Confession (ddlc).mp3",
+        file: "Media/sound/my-confession-dllc.mp3",
         icon: "fa-solid fa-heart-crack"
     },
     {
         name: "Piece by Piece",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/Piece by Piece (dllc plus).mp3",
+        file: "Media/sound/piece-by-piece-dllc-plus.mp3",
         icon: "fa-book"
     },
     {
         name: "Dusk",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/Dusk (dllc plus).mp3",
+        file: "Media/sound/dusk-ddlc-plus.mp3",
         icon: "fa-star"
     }
 ];
 
 // la liste des fonds
 const fonds = [
-    { name: "Default", image: "Media/bg/default.jpeg", couleur: "#A970FF" },
+    { name: "Default", image: "Media/bg/default.jpg", couleur: "#A970FF" },
     { name: "Misty Forest", image: "Media/bg/wood.jpg", couleur: "#9FC1D6" },
     { name: "Rainy Leaves", image: "Media/bg/nature-rain.jpg", couleur: "#7FE3C8" },
     { name: "Rainy Street", image: "Media/bg/rain-city.jpg", couleur: "#C9D1D9" },
