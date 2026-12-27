@@ -4,7 +4,7 @@
 :root  {
     --couleur-principale: #121212;
     --couleur-secondaire: #A970FF;
-    --couleur-secondaire-claire: #C4A7F5;
+    --couleur-secondaire-claire: color-mix(in srgb, var(--couleur-secondaire) 65%, white);
     --couleur-texte: #F2EFF7;
     --couleur-texte-secondaire: #C5C0CE;
     --couleur-carte: #19171D;
@@ -49,6 +49,12 @@ body {
     color: var(--couleur-texte);
     text-align: center;
     transition: background-color 0.25s, color 0.25s;
+
+    /* param pour l'image de fond */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 
@@ -139,8 +145,11 @@ main {
     justify-content: center;
     gap: 12px;
     padding: 20px 15px;
-    background-color: var(--couleur-carte);
-    border: 1px solid var(--couleur-bordure);
+    /*background-color: var(--couleur-carte);
+    opacity: 75%;*/
+    background-color: color-mix(in srgb, var(--couleur-carte) 75%, transparent);
+
+    border: 5px solid var(--couleur-bordure);
     border-radius: 15px;
 }
 
@@ -220,6 +229,11 @@ footer {
     box-sizing: border-box;   /* le padding est compté dans les 100% de largeur (sinon ça dépasse) */
     background-color: var(--couleur-carte);
     border-top: 1px solid var(--couleur-bordure);
+
+    display: flex;               /* bouton | volume | bouton sur une même ligne */
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
 }
 
 /* nom au dessus, haut-parleur + barre en dessous, le tout centré */
@@ -234,4 +248,40 @@ footer {
     margin: 0;
     font-size: 0.9rem;
     color: var(--couleur-texte-secondaire);
+}
+
+/* les deux boutons */
+footer button {
+    padding: 8px 12px;
+    color: var(--couleur-texte);
+    background-color: transparent;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s;
+}
+
+footer button:hover {
+    color: var(--couleur-secondaire-claire);
+    border-color: var(--couleur-secondaire);
+}
+
+/* l'étiquette du nom : centrée, juste au dessus du footer, invisible par défaut */
+#nomFond {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);   /* pour que le milieu de l'étiquette soit au milieu de l'écran */
+    padding: 6px 16px;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;          /* l'étiquette ne bloque pas les clics */
+}
+
+/* quand le JS ajoute la classe "visible", elle apparaît (le transition fait le fondu) */
+#nomFond.visible {
+    opacity: 1;
 }

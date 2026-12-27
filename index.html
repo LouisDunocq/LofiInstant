@@ -4,7 +4,7 @@
         <!-- en tete du document -->
         <meta charset="UTF-8" />
         <title>CreateYourLofiPause</title>
-        <link rel="icon" href="Media/Logo.ico" type="image/x-icon">
+        <link rel="icon" href="Media/icon.ico" type="image/x-icon">
         <link href="CSS/style.css" rel="stylesheet">
         <script src="JavaScript/script.js" defer></script>
         <!-- pour pouvoir utiliser les icons de Font Awesome -->
@@ -15,7 +15,10 @@
 
         <header>
             <nav class="enTete">
-                <a class="logo" href="#accueil">CreateYourLofiPause</a>
+                <div class="logo">
+                    <img src="Media/icon.png" style="height: 10%; width: 10%;">
+                    <a class="logo" href="#accueil"> Lofi Instant</a>
+                </div>
 
                 <div class="navigation">
                     <a href="#nature" data-i18n="nature">Nature</a>
@@ -23,6 +26,7 @@
                     <a href="#interior" data-i18n="interior">Interior</a>
                     <a href="#city" data-i18n="city">City</a>
                 </div>
+
             </nav>
         </header>
 
@@ -75,6 +79,9 @@
         </main>
 
         <footer>
+            <!-- bouton fond precedent -->
+            <button id="fondPrecedent" title="Fond précédent"><i class="fa-solid fa-chevron-left"></i></button>
+
 
             <!-- volume général : toujours visible en bas de l'écran, il règle le volume de tous les sons d'un coup -->
             <div class="volumeGlobal">
@@ -93,7 +100,12 @@
                 </div>
             </div>
 
+            <!-- bouton fond suivant-->
+            <button id="fondSuivant" title="Fond suivant"><i class="fa-solid fa-chevron-right"></i></button>
+
         </footer>
+
+        <div id="nomFond"></div> <!-- txt nom du fond (apparait quelques sedondes)-->
 
     </body>
 

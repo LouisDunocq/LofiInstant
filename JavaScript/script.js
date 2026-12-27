@@ -7,13 +7,13 @@ const sounds = [
     {
         name: "Bird",
         category: "Nature",
-        file: "Media/bird.mp3",
+        file: "Media/sound/bird.mp3",
         icon: "fa-dove"
     },
     {
         name: "Wind",
         category: "Nature",
-        file: "Media/wind.mp3",
+        file: "Media/sound/wind.mp3",
         icon: "fa-wind"
     },
     {
@@ -57,7 +57,7 @@ const sounds = [
     {
         name: "Rain",
         category: "Weather",
-        file: "Media/rain.mp3",
+        file: "Media/sound/rain.mp3",
         icon: "fa-cloud-rain"
     },
     {
@@ -95,13 +95,13 @@ const sounds = [
     {
         name: "Fireplace",
         category: "Interior",
-        file: "Media/fireplace.mp3",
+        file: "Media/sound/fireplace.mp3",
         icon: "fa-fire"
     },
     {
         name: "Vinyl",
         category: "Interior",
-        file: "Media/vinyl.mp3",
+        file: "Media/sound/vinyl.mp3",
         icon: "fa-record-vinyl"
     },
     {
@@ -179,8 +179,92 @@ const sounds = [
         category: "Textures",
         file: "Media/brown_noise.mp3",
         icon: "fa-wave-square"
+    },
+
+    // ==================== DDLC ====================
+    {
+        name: "My Confession",
+        category: "Doki Doki Literature Club",
+        file: "Media/sound/My Confession (ddlc).mp3",
+        icon: "fa-solid fa-heart-crack"
+    },
+    {
+        name: "Piece by Piece",
+        category: "Doki Doki Literature Club",
+        file: "Media/sound/Piece by Piece (dllc plus).mp3",
+        icon: "fa-book"
+    },
+    {
+        name: "Dusk",
+        category: "Doki Doki Literature Club",
+        file: "Media/sound/Dusk (dllc plus).mp3",
+        icon: "fa-star"
     }
 ];
+
+// la liste des fonds
+const fonds = [
+    { name: "Default", image: "Media/bg/default.jpeg", couleur: "#A970FF" },
+    { name: "Misty Forest", image: "Media/bg/wood.jpg", couleur: "#9FC1D6" },
+    { name: "Rainy Leaves", image: "Media/bg/nature-rain.jpg", couleur: "#7FE3C8" },
+    { name: "Rainy Street", image: "Media/bg/rain-city.jpg", couleur: "#C9D1D9" },
+    { name: "Porsche", image: "Media/bg/porsche.jpg", couleur: "#FF7A59" },
+    { name: "City Night", image: "Media/bg/anime-girl-in-city.jpg", couleur: "#6CD9D0" },
+    // { name: "Pluie", image: "Media/pluie.jpg", couleur: "#7FB8FF" },
+];
+
+/* ===== Les fonds ===== */
+let minuteur = null;
+const sauvegarde = localStorage.getItem("indexFond");
+let indexFond = 0;   // numéro du fond actuel
+if (sauvegarde !== null || sauvegarde <= fonds.length - 1 ) {
+  indexFond = Number(sauvegarde);
+}
+const nomFond = document.getElementById("nomFond");
+
+// affiche le fond qui correspond à indexFond
+function afficherFond() {
+    const fond = fonds[indexFond];
+
+    // l'image : ici le chemin part de index.html (donc "Media/..."), alors que dans le CSS il partait du fichier CSS (donc "../Media/...")
+    document.body.style.backgroundImage = `url("${fond.image}")`;
+
+    const assombrissement = 0.45;  // intensité assombrissement fond
+    // superpositipn deux images (l'assombrissement et l'image de fond)
+    document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, ${assombrissement}), rgba(0, 0, 0, ${assombrissement})), url("${fond.image}")`;
+
+    // la couleur : on change la variable CSS sur <html> (:root), donc tous les éléments qui l'utilisent changent d'un coup
+    document.documentElement.style.setProperty("--couleur-secondaire", fond.couleur);
+
+    // on affiche le nom, puis on le cache au bout de 2 secondes
+    nomFond.textContent = fond.name;
+    nomFond.classList.add("visible");
+    clearTimeout(minuteur); // on annule l'ancien minuteur (sinon le nom disparaîtrait trop tôt)
+    minuteur = setTimeout(() => nomFond.classList.remove("visible"), 2000);
+
+    // save du fond utilisé (pour les cas de rechargement/réouverture page)
+    localStorage.setItem("indexFond", indexFond);
+}
+
+// fond precedent
+document.getElementById("fondPrecedent").addEventListener("click", function() {
+    if (indexFond !== 0) {
+        indexFond = indexFond - 1;
+    }
+    else {
+        indexFond = fonds.length - 1;
+    }
+    afficherFond();
+});
+
+// fond suivant
+document.getElementById("fondSuivant").addEventListener("click", function() {
+    indexFond = (indexFond + 1) % fonds.length;
+    afficherFond();
+});
+
+// pour afficher le premier fond dès le chargement de la page
+afficherFond();
 
 
 // le haut-parleur (le même pour toutes les cartes, donc on l'écrit une seule fois ici)
