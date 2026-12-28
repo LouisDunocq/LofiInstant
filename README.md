@@ -60,7 +60,7 @@ LofiInstant/
 ├── JavaScript/
 │   └── script.js
 ├── Media/
-│   ├── sound/
+│   ├── sounds/
 │   └── bg/
 │
 └── README.md
@@ -137,7 +137,7 @@ LofiInstant/
 ├── JavaScript/
 │   └── script.js
 ├── Media/
-│   ├── sound/
+│   ├── sounds/
 │   └── bg/
 │
 └── README.md

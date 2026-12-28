@@ -7,13 +7,13 @@ const sounds = [
     {
         name: "Bird",
         category: "Nature",
-        file: "Media/sound/bird.mp3",
+        file: "Media/sounds/bird.mp3",
         icon: "fa-dove"
     },
     {
         name: "Wind",
         category: "Nature",
-        file: "Media/sound/wind.mp3",
+        file: "Media/sounds/wind.mp3",
         icon: "fa-wind"
     },
     {
@@ -57,7 +57,7 @@ const sounds = [
     {
         name: "Rain",
         category: "Weather",
-        file: "Media/sound/rain.mp3",
+        file: "Media/sounds/rain.mp3",
         icon: "fa-cloud-rain"
     },
     {
@@ -95,13 +95,13 @@ const sounds = [
     {
         name: "Fireplace",
         category: "Interior",
-        file: "Media/sound/fireplace.mp3",
+        file: "Media/sounds/fireplace.mp3",
         icon: "fa-fire"
     },
     {
         name: "Vinyl",
         category: "Interior",
-        file: "Media/sound/vinyl.mp3",
+        file: "Media/sounds/vinyl.mp3",
         icon: "fa-record-vinyl"
     },
     {
@@ -185,19 +185,19 @@ const sounds = [
     {
         name: "My Confession",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/my-confession-ddlc.mp3",
+        file: "Media/sounds/my-confession-ddlc.mp3",
         icon: "fa-solid fa-heart-crack"
     },
     {
         name: "Piece by Piece",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/piece-by-piece-ddlc-plus.mp3",
+        file: "Media/sounds/piece-by-piece-ddlc-plus.mp3",
         icon: "fa-book"
     },
     {
         name: "Dusk",
         category: "Doki Doki Literature Club",
-        file: "Media/sound/dusk-ddlc-plus.mp3",
+        file: "Media/sounds/dusk-ddlc-plus.mp3",
         icon: "fa-star"
     }
 ];
