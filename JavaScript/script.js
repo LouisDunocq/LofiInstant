@@ -1,5 +1,6 @@
 console.log("Ça marche !");
 
+const pathSounds = "Media/Audio_egalises/"
 /* initialisation des sons et implémentation */
 
 const sounds = [
@@ -7,13 +8,13 @@ const sounds = [
     {
         name: "Bird",
         category: "Nature",
-        file: "Media/sounds/bird.mp3",
+        file: `${pathSounds}bird.mp3`,
         icon: "fa-dove"
     },
     {
         name: "Wind",
         category: "Nature",
-        file: "Media/sounds/wind.mp3",
+        file: `${pathSounds}wind.mp3`,
         icon: "fa-wind"
     },
     {
@@ -37,7 +38,7 @@ const sounds = [
     {
         name: "Crickets",
         category: "Nature",
-        file: "Media/crickets.mp3",
+        file: `${pathSounds}crickets.mp3`,
         icon: "fa-bug"
     },
     {
@@ -57,7 +58,7 @@ const sounds = [
     {
         name: "Rain",
         category: "Weather",
-        file: "Media/sounds/rain.mp3",
+        file: `${pathSounds}rain.mp3`,
         icon: "fa-cloud-rain"
     },
     {
@@ -95,13 +96,13 @@ const sounds = [
     {
         name: "Fireplace",
         category: "Interior",
-        file: "Media/sounds/fireplace.mp3",
+        file: `${pathSounds}fireplace.mp3`,
         icon: "fa-fire"
     },
     {
         name: "Vinyl",
         category: "Interior",
-        file: "Media/sounds/vinyl.mp3",
+        file: `${pathSounds}vinyl.mp3`,
         icon: "fa-record-vinyl"
     },
     {
@@ -113,19 +114,19 @@ const sounds = [
     {
         name: "Typing",
         category: "Interior",
-        file: "Media/typing.mp3",
+        file: `${pathSounds}typing.mp3`,
         icon: "fa-keyboard"
     },
     {
         name: "Clock",
         category: "Interior",
-        file: "Media/clock.mp3",
+        file: `${pathSounds}clock.mp3`,
         icon: "fa-clock"
     },
     {
         name: "Page Turning",
         category: "Interior",
-        file: "Media/page_turn.mp3",
+        file: `${pathSounds}page_turn.mp3`,
         icon: "fa-book-open"
     },
 
@@ -145,7 +146,7 @@ const sounds = [
     {
         name: "Train",
         category: "City",
-        file: "Media/train.mp3",
+        file: `${pathSounds}train.mp3`,
         icon: "fa-train"
     },
     {
@@ -185,19 +186,19 @@ const sounds = [
     {
         name: "My Confession",
         category: "Doki Doki Literature Club",
-        file: "Media/sounds/my-confession-ddlc.mp3",
+        file: `${pathSounds}My Confession (ddlc).mp3`,
         icon: "fa-solid fa-heart-crack"
     },
     {
         name: "Piece by Piece",
         category: "Doki Doki Literature Club",
-        file: "Media/sounds/piece-by-piece-ddlc-plus.mp3",
+        file: `${pathSounds}Piece by Piece (ddlc plus).mp3`,
         icon: "fa-book"
     },
     {
         name: "Dusk",
         category: "Doki Doki Literature Club",
-        file: "Media/sounds/dusk-ddlc-plus.mp3",
+        file: `${pathSounds}Dusk (ddlc plus).mp3`,
         icon: "fa-star"
     }
 ];
@@ -229,7 +230,7 @@ function afficherFond() {
     // l'image : ici le chemin part de index.html (donc "Media/..."), alors que dans le CSS il partait du fichier CSS (donc "../Media/...")
     document.body.style.backgroundImage = `url("${fond.image}")`;
 
-    const assombrissement = 0.45;  // intensité assombrissement fond
+    const assombrissement = 0.55;  // intensité assombrissement fond
     // superpositipn deux images (l'assombrissement et l'image de fond)
     document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, ${assombrissement}), rgba(0, 0, 0, ${assombrissement})), url("${fond.image}")`;
 

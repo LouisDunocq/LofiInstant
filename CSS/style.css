@@ -9,6 +9,8 @@
     --couleur-texte-secondaire: #C5C0CE;
     --couleur-carte: #19171D;
     --couleur-bordure: #39313F;
+
+    --hauteur-entete: 70px;
 }
 
 /* ===== Palette du mode clair ===== */
@@ -67,6 +69,14 @@ body {
     align-items: center;
     padding: 15px 30px;
     border-bottom: 1px solid var(--couleur-bordure);
+
+    /* position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: var(--hauteur-entete);
+    z-index: 10; */
 }
 
 .logo {
@@ -74,12 +84,27 @@ body {
     font-size: 1.2rem;
     font-weight: bold;
     text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* auteur de l'icon en pixel */
+.logo img {
+    height: 40px;
+    width: auto;
 }
 
 /* les liens sont alignés les uns à côté des autres avec un espace entre eux */
 .navigation {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 1.05rem;
+
+    gap: 6px;
 }
 
 .navigation a {
@@ -101,7 +126,7 @@ main {
     flex-direction: column;
     align-items: center;
     gap: 30px;
-    padding: 30px 20px 110px;   /* 110px en bas : la place du footer qui reste collé en bas de l'écran */
+    padding: calc(var(--hauteur-entete) + 30px) 20px 110px;   /* 110px en bas : la place du footer qui reste collé en bas de l'écran */
 }
 
 /* la section des sons prend toute la largeur dispo mais ne dépasse pas 900px */
@@ -109,7 +134,7 @@ main {
 .test {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 70px;
     width: 100%;
     max-width: 900px;
 }
